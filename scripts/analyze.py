@@ -93,7 +93,7 @@ def main():
                 lc, _ = get(conly)
                 ac = M.pairwise_ari(lc)
             else:
-                ac = [1.0]  # no randomness of its own: same UMAP output, same answer
+                ac = []  # no seed of its own, so this condition does not apply
             for cond, vals in [("joint", aj), ("umap_only", au), ("cluster_only", ac)]:
                 for v in vals:
                     pair_rows.append(dict(model=m, algorithm=a, condition=cond, ari=v))
@@ -101,7 +101,7 @@ def main():
             summ.append(dict(
                 model=m, algorithm=a, param=main_param(a),
                 stability_joint=np.mean(aj), ci_low=lo, ci_high=hi,
-                stability_umap_only=np.mean(au), stability_cluster_only=np.mean(ac),
+                stability_umap_only=np.mean(au), stability_cluster_only=np.mean(ac) if ac else np.nan,
                 clusterer_is_deterministic=a not in C.RANDOM_ALGOS,
                 nmi=joint["nmi"].mean(), nmi_sd=joint["nmi"].std(),
                 ari_vs_labels=joint["ari_vs_labels"].mean(),
@@ -205,8 +205,10 @@ def main():
     pd.set_option("display.width", 200)
     print(summary.round(3).drop(columns=["param"]).to_string(index=False))
     print(vb.round(3).to_string(index=False))
-    print(pd.read_csv(out / "baselines.csv").round(3).to_string(index=False))
-    print(pd.read_csv(out / "consensus.csv").round(3).to_string(index=False))
+    for name in ["baselines.csv", "consensus.csv"]:
+        f = out / name
+        if f.stat().st_size > 1:  # empty if that part was skipped (e.g. --no-baselines)
+            print(pd.read_csv(f).round(3).to_string(index=False))
 
 
 if __name__ == "__main__":

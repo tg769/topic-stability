@@ -44,6 +44,11 @@ def save(fig, name):
     print("wrote", name)
 
 
+def fmt(v):
+    # 0.998 should not print as 1.00, that reads like a perfect score
+    return f"{v:.3f}" if v < 1 and round(v, 2) >= 1 else f"{v:.2f}"
+
+
 def heatmaps(s, tag):
     models = list(dict.fromkeys(s.model))
     fig, axes = plt.subplots(1, 2, figsize=(10, 0.7 * len(models) + 1.8))
@@ -55,11 +60,16 @@ def heatmaps(s, tag):
         ax.set_xticks(range(4), [ALGO_NAME[a] for a in ALGOS])
         ax.set_yticks(range(len(models)), [MODEL_NAME[m] for m in models])
         ax.set_title(title, fontsize=10, loc="left", color=INK)
-        for i in range(len(models)):
-            for j in range(4):
-                ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=10,
+        for i, m in enumerate(models):
+            for j, a in enumerate(ALGOS):
+                txt = fmt(M[i, j])
+                if a == "hdbscan":  # HDBSCAN picks its own number of groups, so show it
+                    groups = s[(s.model == m) & (s.algorithm == a)]["clusters_mean"].iloc[0]
+                    txt += f"\n({groups:.0f} groups)"
+                ax.text(j, i, txt, ha="center", va="center", fontsize=10 if a != "hdbscan" else 9,
                         color="white" if M[i, j] > 0.8 else INK)
-    fig.suptitle("Darker is better. Scale starts at 0.5.", x=0.01, ha="left", fontsize=9, color=MUTED, y=0.02)
+    fig.suptitle("Darker is better. Scale starts at 0.5. k-means, GMM and agglomerative use 8 groups; "
+                 "HDBSCAN shows its mean number of groups.", x=0.01, ha="left", fontsize=9, color=MUTED, y=0.02)
     save(fig, f"fig1_heatmaps_{tag}.png")
 
 
@@ -74,15 +84,20 @@ def seed_source(s, tag):
     for ax, m in zip(axes, models):
         g = s[s.model == m].set_index("algorithm").loc[ALGOS]
         for i, (col, lab, c) in enumerate(conds):
-            ax.bar(x + (i - 1) * 0.27, g[col], width=0.25, color=c, label=lab)
+            vals = g[col].to_numpy(dtype=float)
+            ax.bar(x + (i - 1) * 0.27, np.nan_to_num(vals), width=0.25, color=c, label=lab)
+            for xi, v in zip(x, vals):
+                if np.isnan(v):  # algorithm has no seed of its own
+                    ax.text(xi + (i - 1) * 0.27, 0.52, "n/a", ha="center", va="bottom",
+                            fontsize=7, color=MUTED, rotation=90)
         ax.set_xticks(x, ["k-means", "GMM", "Aggl.", "HDBSCAN"], fontsize=8)
         ax.set_title(MODEL_NAME[m], fontsize=10, loc="left")
         ax.set_ylim(0.5, 1.02)
     axes[0].set_ylabel("Mean pairwise ARI")
     fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncol=3, fontsize=8,
                bbox_to_anchor=(0.5, 1.07))
-    fig.text(0.01, -0.04, "Agglomerative and HDBSCAN have no randomness of their own, so their "
-             "'clusterer seed only' bar is 1.0 by definition.", fontsize=8, color=MUTED)
+    fig.text(0.01, -0.04, "Agglomerative and HDBSCAN have no seed of their own, so 'only clusterer seed "
+             "changes' does not apply (n/a), and their other two bars are the same.", fontsize=8, color=MUTED)
     save(fig, f"fig2_seed_source_{tag}.png")
 
 
@@ -113,6 +128,10 @@ def hdbscan_sens(h, tag):
     axes[2].axhline(8, color=MUTED, lw=1, ls="--")
     axes[2].text(axes[2].get_xlim()[0], 8.5, "8 categories", fontsize=8, color=MUTED)
     axes[0].legend(fontsize=8)
+    top = h.loc[h.stability.idxmax()]
+    fig.text(0.01, -0.14, f"No point reaches 1. The highest is {top.stability:.3f} ({MODEL_NAME[top.model]}, "
+             f"{top.clusters:.0f} groups): HDBSCAN repeats itself easily when it only finds a few large groups.",
+             fontsize=8, color=MUTED)
     save(fig, f"fig4_hdbscan_sensitivity_{tag}.png")
 
 
@@ -145,7 +164,7 @@ def baselines(s, b, tag):
     for ax, vals, t in zip(axes, [stab, nmi], ["Stability (pairwise ARI)", "Accuracy (NMI)"]):
         ax.barh(y, vals, color=[MUTED if i < len(b) else SERIES[0] for i in range(len(names))], height=0.55)
         for i, v in enumerate(vals):
-            ax.text(max(v, 0) + 0.01, i, f"{v:.2f}", va="center", fontsize=9)
+            ax.text(max(v, 0) + 0.01, i, fmt(v), va="center", fontsize=9)
         ax.set_title(t, fontsize=10, loc="left")
         ax.set_xlim(0, 1.1)
         ax.grid(axis="y", visible=False)
@@ -166,7 +185,7 @@ def consensus_fig(c, tag):
     ax.set_yticks(y, labels, fontsize=8)
     ax.invert_yaxis()
     ax.set_xlabel("Stability (pairwise ARI)")
-    ax.legend(fontsize=8, loc="lower left")
+    ax.legend(fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2)
     save(fig, f"fig7_consensus_{tag}.png")
 
 
@@ -182,7 +201,7 @@ def mixing(mx, tag, cats):
     ax.set_yticks(range(len(cats)), cats)
     for i in range(len(cats)):
         for j in range(len(cats)):
-            ax.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=8, color="white" if M[i, j] > 0.5 else INK)
+            ax.text(j, i, fmt(M[i, j]), ha="center", va="center", fontsize=8, color="white" if M[i, j] > 0.5 else INK)
     r = g.iloc[0]
     ax.set_title(f"How often two papers share a cluster\n({MODEL_NAME[r.model]} + {ALGO_NAME[r.algorithm]})",
                  fontsize=10, loc="left")

@@ -79,7 +79,6 @@ minilm,agglomerative,umap_only,0.9749982373705198
 minilm,agglomerative,umap_only,0.9657049506764859
 minilm,agglomerative,umap_only,0.9314720567472382
 minilm,agglomerative,umap_only,0.95012937925217
-minilm,agglomerative,cluster_only,1.0
 minilm,hdbscan,joint,0.6989897403212494
 minilm,hdbscan,joint,0.9962711614504333
 minilm,hdbscan,joint,0.9956686086476321
@@ -100,4 +99,3 @@ minilm,hdbscan,umap_only,0.9790902830370611
 minilm,hdbscan,umap_only,0.9955070456306749
 minilm,hdbscan,umap_only,0.6991275958105181
 minilm,hdbscan,umap_only,0.6987520133883296
-minilm,hdbscan,cluster_only,1.0

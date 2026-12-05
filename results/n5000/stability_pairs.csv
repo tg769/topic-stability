@@ -359,7 +359,6 @@ tfidf,agglomerative,umap_only,0.8419472865965618
 tfidf,agglomerative,umap_only,0.9447129385018315
 tfidf,agglomerative,umap_only,0.8499150368814474
 tfidf,agglomerative,umap_only,0.8361310010463378
-tfidf,agglomerative,cluster_only,1.0
 tfidf,hdbscan,joint,0.9901285947462316
 tfidf,hdbscan,joint,0.9908844267221795
 tfidf,hdbscan,joint,0.9922437823884667
@@ -450,7 +449,6 @@ tfidf,hdbscan,umap_only,0.9917134941091655
 tfidf,hdbscan,umap_only,0.9878349042514647
 tfidf,hdbscan,umap_only,0.9895748382251157
 tfidf,hdbscan,umap_only,0.9897042590656336
-tfidf,hdbscan,cluster_only,1.0
 minilm,kmeans,joint,0.9890250383770488
 minilm,kmeans,joint,0.8502166910940809
 minilm,kmeans,joint,0.9911365411530358
@@ -811,7 +809,6 @@ minilm,agglomerative,umap_only,0.9844641643283093
 minilm,agglomerative,umap_only,0.9783970645878465
 minilm,agglomerative,umap_only,0.9880466359462579
 minilm,agglomerative,umap_only,0.9746711457655809
-minilm,agglomerative,cluster_only,1.0
 minilm,hdbscan,joint,0.9908388990086968
 minilm,hdbscan,joint,0.9902138261819461
 minilm,hdbscan,joint,0.9917618846505573
@@ -902,7 +899,6 @@ minilm,hdbscan,umap_only,0.9881640956902564
 minilm,hdbscan,umap_only,0.9858104560157558
 minilm,hdbscan,umap_only,0.9862252935480131
 minilm,hdbscan,umap_only,0.9883110048017367
-minilm,hdbscan,cluster_only,1.0
 mpnet,kmeans,joint,0.9589376007773777
 mpnet,kmeans,joint,0.9872705420797437
 mpnet,kmeans,joint,0.84912533996939
@@ -1263,7 +1259,6 @@ mpnet,agglomerative,umap_only,0.9888534441506319
 mpnet,agglomerative,umap_only,0.9758684244490267
 mpnet,agglomerative,umap_only,0.9854558358052043
 mpnet,agglomerative,umap_only,0.9676406712418489
-mpnet,agglomerative,cluster_only,1.0
 mpnet,hdbscan,joint,0.48356293728341554
 mpnet,hdbscan,joint,0.48070912196179294
 mpnet,hdbscan,joint,0.9981150077969295
@@ -1354,4 +1349,3 @@ mpnet,hdbscan,umap_only,0.48297626452001585
 mpnet,hdbscan,umap_only,0.4894640926256559
 mpnet,hdbscan,umap_only,0.9707064093022535
 mpnet,hdbscan,umap_only,0.4851229816399059
-mpnet,hdbscan,cluster_only,1.0

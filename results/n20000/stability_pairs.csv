@@ -359,7 +359,6 @@ tfidf,agglomerative,umap_only,0.9464278110485346
 tfidf,agglomerative,umap_only,0.9611919198120256
 tfidf,agglomerative,umap_only,0.9694174273610137
 tfidf,agglomerative,umap_only,0.9602713692018131
-tfidf,agglomerative,cluster_only,1.0
 tfidf,hdbscan,joint,0.8225096279418846
 tfidf,hdbscan,joint,0.6890486659129101
 tfidf,hdbscan,joint,0.8220139282888596
@@ -450,7 +449,6 @@ tfidf,hdbscan,umap_only,0.7963985007556572
 tfidf,hdbscan,umap_only,0.7946222637715117
 tfidf,hdbscan,umap_only,0.7962551497096223
 tfidf,hdbscan,umap_only,0.9382036851399929
-tfidf,hdbscan,cluster_only,1.0
 minilm,kmeans,joint,0.9851085450199167
 minilm,kmeans,joint,0.9844615954730139
 minilm,kmeans,joint,0.9840256905124709
@@ -811,7 +809,6 @@ minilm,agglomerative,umap_only,0.9866418021321248
 minilm,agglomerative,umap_only,0.92475669905629
 minilm,agglomerative,umap_only,0.9319149219643892
 minilm,agglomerative,umap_only,0.979756948413415
-minilm,agglomerative,cluster_only,1.0
 minilm,hdbscan,joint,0.5984432449924906
 minilm,hdbscan,joint,0.5986601087994552
 minilm,hdbscan,joint,0.5981623767862057
@@ -902,7 +899,6 @@ minilm,hdbscan,umap_only,0.5979107490120636
 minilm,hdbscan,umap_only,0.986963010408945
 minilm,hdbscan,umap_only,0.9906313983160221
 minilm,hdbscan,umap_only,0.9910167070948286
-minilm,hdbscan,cluster_only,1.0
 mpnet,kmeans,joint,0.9839735880969633
 mpnet,kmeans,joint,0.8567390909397922
 mpnet,kmeans,joint,0.984230021133876
@@ -1263,7 +1259,6 @@ mpnet,agglomerative,umap_only,0.9488821466496218
 mpnet,agglomerative,umap_only,0.9553019121547623
 mpnet,agglomerative,umap_only,0.9729541229974885
 mpnet,agglomerative,umap_only,0.954888351436855
-mpnet,agglomerative,cluster_only,1.0
 mpnet,hdbscan,joint,0.9984757509413198
 mpnet,hdbscan,joint,0.9980049322376636
 mpnet,hdbscan,joint,0.9969625282419029
@@ -1354,7 +1349,6 @@ mpnet,hdbscan,umap_only,0.9980589445520937
 mpnet,hdbscan,umap_only,0.997558717022317
 mpnet,hdbscan,umap_only,0.9980867843483686
 mpnet,hdbscan,umap_only,0.9984764670443143
-mpnet,hdbscan,cluster_only,1.0
 specter,kmeans,joint,0.9808608853643299
 specter,kmeans,joint,0.8340915481598206
 specter,kmeans,joint,0.979327477201566
@@ -1715,7 +1709,6 @@ specter,agglomerative,umap_only,0.9603308054039068
 specter,agglomerative,umap_only,0.9255814291571106
 specter,agglomerative,umap_only,0.9272994095874348
 specter,agglomerative,umap_only,0.9648143835757546
-specter,agglomerative,cluster_only,1.0
 specter,hdbscan,joint,0.7641004502981331
 specter,hdbscan,joint,0.467730793816746
 specter,hdbscan,joint,0.4621705486953872
@@ -1806,4 +1799,3 @@ specter,hdbscan,umap_only,0.8157322592541343
 specter,hdbscan,umap_only,0.5260122905545939
 specter,hdbscan,umap_only,0.46552837760982757
 specter,hdbscan,umap_only,0.8371483989546696
-specter,hdbscan,cluster_only,1.0

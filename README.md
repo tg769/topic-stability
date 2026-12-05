@@ -41,6 +41,12 @@ python scripts/make_figures.py --n 20000     # 4. figures
 - For a quick test, use `--n 5000` in every step.
 - To check the scoring code: `python -m pytest tests`
 
+## Data
+
+- Source: [`gfissore/arxiv-abstracts-2021`](https://huggingface.co/datasets/gfissore/arxiv-abstracts-2021) on Hugging Face. Step 1 downloads it, nothing to get by hand.
+- `data/ids_n20000.csv`: the exact papers we sampled (arXiv id and category).
+- `data/sample_n20000.csv` and `embeddings/`: made by step 1 (not in the repo because of size).
+
 ## Output
 
 - `results/n20000/`: CSV tables (`summary.csv` has the main numbers)
@@ -52,6 +58,7 @@ All settings and seeds (0 to 9) are in `config.yaml`, so reruns with the same pa
 
 ```
 config.yaml    settings and seeds
+data/          sampled paper ids and data notes
 topicstab/     shared code (data, embeddings, clustering, metrics)
 scripts/       one script per step
 results/       our result tables
